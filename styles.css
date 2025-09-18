@@ -9,7 +9,7 @@ body{
   background-color: lightsteelblue;
   margin: 0px;
 
-  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 
 
@@ -51,7 +51,7 @@ body{
   gap: 4px;
 }
 
-.calculatorDisplay{
+#calculatorDisplay{
   display: flex;
   flex: 2;
   border: 1px solid black;
@@ -67,12 +67,12 @@ body{
   flex: 1;
   height: 40px;
   border-radius: 5px;
-  transition: 0.4s;
+  transition: 0.6s;
 }
 
 .calculatorBtn:hover{
   cursor: pointer;
-  box-shadow: 3px -2px 0.5px rgb(0, 0, 0, 0.2);
+  box-shadow: 3px -2px 1px rgb(0, 0, 0, 0.6);
 }
 
 /*Footer Styles*/
