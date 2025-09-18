@@ -1,0 +1,38 @@
+/*General Styles*/
+body{
+  background-color: lightsteelblue;
+  margin: 0px;
+}
+
+/*Header Styles*/
+.headerBox{
+  display: flex;
+  justify-content: space-between;
+
+  background-color: rgb(137, 179, 243);
+}
+
+/*Main Styles*/
+.mainBox{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding-bottom: 500px; /*fix later*/
+}
+
+.divFlex{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+
+  border: 1px solid black;
+}
+/*Footer Styles*/
+.footerBox{
+  display: flex;
+  justify-content: space-around;
+
+  background-color: rgb(137, 179, 243);
+}
