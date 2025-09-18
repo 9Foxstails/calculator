@@ -1,8 +1,17 @@
 /*General Styles*/
+html, body{
+  height: 100%;
+}
+
 body{
+  display: flex;
+  flex-direction: column;
   background-color: lightsteelblue;
   margin: 0px;
+
+  font-family: Georgia, 'Times New Roman', Times, serif;
 }
+
 
 /*Header Styles*/
 .headerBox{
@@ -15,22 +24,60 @@ body{
 /*Main Styles*/
 .mainBox{
   display: flex;
-  justify-content: center;
-  align-items: center;
-
-  padding-bottom: 500px; /*fix later*/
+  flex: 1 0 auto;
+  justify-content: space-around;
+  align-items: center;  
 }
 
-.divFlex{
+.calculatorBody{
   display: flex;
-  justify-content: center;
-  align-items: center;
-  flex: 1;
+  justify-content: space-around;
+  align-items:center;
+  flex-direction: column;
 
-  border: 1px solid black;
+  border: 2px solid black;
+  border-radius: 10px;
+  height: 400px;
+  width: 300px;
+
+  background-color: rgb(48, 62, 90);
 }
+
+.calculatorRow{
+  display: flex;
+  border: 1px solid black;
+  width: 90%;
+  justify-content: space-around;
+  gap: 4px;
+}
+
+.calculatorDisplay{
+  display: flex;
+  flex: 2;
+  border: 1px solid black;
+  border-radius: 5px;
+  background-color: white;
+  height: 100%;
+
+  align-items: center;
+}
+
+.calculatorBtn{
+  border: 1px solid black;
+  flex: 1;
+  height: 40px;
+  border-radius: 5px;
+  transition: 0.4s;
+}
+
+.calculatorBtn:hover{
+  cursor: pointer;
+  box-shadow: 3px -2px 0.5px rgb(0, 0, 0, 0.2);
+}
+
 /*Footer Styles*/
 .footerBox{
+  flex-shrink: 0;
   display: flex;
   justify-content: space-around;
 
