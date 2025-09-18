@@ -1,4 +1,27 @@
 //calculator
+
+function operate(op, num1, num2){
+  let result=0;
+  switch(op){
+    case "+":
+      result=addNumbers(num1, num2);
+      break;
+    case "-":
+      result=subtractNumbers(num1,num2);
+      break;
+    case "*":
+      result=multiplyNumbers(num1,num2);
+      break;
+    case "/":
+      result=divideNumbers(num1,num2);
+      break;
+    default:
+      result="you got the wrong house fool";
+      break
+  }
+  return result;
+}
+
 function addNumbers(a,b){
   return a+b;
 };
@@ -19,7 +42,9 @@ function divideNumbers(a,b){
   return a/b;
 }
 
-console.log(divideNumbers(0,1));
+
+
+console.log(operate("/", 1, 2));
 
 /*
 need 3 variables
