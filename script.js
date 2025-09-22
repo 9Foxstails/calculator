@@ -1,7 +1,185 @@
 //calculator
 let calcDisplay=document.getElementById('calculatorDisplay');
+let calcButtons=document.getElementsByClassName(`calculatorBtn`);
+let muteButton=document.getElementById(`muteButton`);
+let calcButtonsValue=[];
+let clickSound = new Audio(`./audio/keyboard-click-327728.mp3`);
+clickSound.volume=0.5;
+
+function muteSound(){
+  if(clickSound.muted){
+    clickSound.muted=false;
+    muteButton.classList.remove(`muted`);
+    muteButton.style.fill="lightgreen";
+    console.log(muteButton);
+  }
+  else{
+    clickSound.muted=true;
+    muteButton.classList.add(`muted`);
+    muteButton.style.fill="lightsalmon";
+    console.log(muteButton);
+  } 
+}
 
 
+for (i=0; i<calcButtons.length; i++)
+{
+  calcButtonsValue[i]=calcButtons[i].innerHTML;
+}
+
+let maxNumLength=13;
+let previousBtnClick=undefined;
+let operandOne=undefined;
+let operandTwo=undefined;
+let currentInput=`0`;
+let operator="";
+let gotNum=false;
+let zeroManual=false;
+
+function clickNumber(num){
+  
+  clickSound.pause();
+  clickSound.currentTime=0;
+  clickSound.play();
+
+  if(currentInput.length>=maxNumLength){
+    currentInput=currentInput;
+  }
+  else if (previousBtnClick=="=")
+  {
+    currentInput=num;
+    calcDisplay.innerHTML=currentInput;
+    operandOne=undefined;
+  }
+  else if(currentInput==`0`){
+    currentInput=num;
+    calcDisplay.innerHTML=currentInput;
+  }
+  else if(currentInput[currentInput.length-1]==0 && currentInput[currentInput.length-2]=="." && zeroManual==false){
+    let str=currentInput.toString();
+    currentInput=str.substring(0, str.length-1);
+    currentInput+=num;
+    calcDisplay.innerHTML=currentInput;
+    zeroManual=true;
+  }
+  else{
+    currentInput+=num;
+    calcDisplay.innerHTML=currentInput;
+  }
+
+  console.log("current input "+currentInput[currentInput.length-1]);
+  gotNum=true;
+  previousBtnClick=num;
+}
+
+function clickOperator(oprStr){
+  if(operandOne==undefined){
+    operandOne=Number(calcDisplay.innerHTML);
+    currentInput=`0`;
+    gotNum=false;
+  }
+  else if(previousBtnClick==`=`){
+    currentInput=`0`;
+    gotNum=false;
+    operandTwo=undefined;
+  }
+  else if(operator!=previousBtnClick){
+    operandTwo=Number(currentInput);
+    operandOne=operate(operator, operandOne, operandTwo);
+    calcDisplay.innerHTML=operandOne;
+    currentInput=`0`;
+    gotNum=false;
+  }
+  //some bout equal sign
+  operator=oprStr;
+  previousBtnClick=oprStr;
+}
+
+function clickEquals(){
+  
+  console.log(operandOne, operandTwo)
+  if(operandOne==undefined && operandTwo==undefined){
+    calcDisplay.innerHTML=currentInput;
+  }
+  else if(operandOne==undefined){
+    operandOne=Number(currentInput);
+    operandOne=operate(operator, operandOne, operandTwo)
+    checkResultSize(operandOne);
+  }
+  else if(gotNum==false && operandTwo==undefined){
+    operandTwo=operandOne;
+    operandOne=operate(operator, operandOne, operandTwo);
+    checkResultSize(operandOne);
+  }
+  else if(operandTwo==undefined)
+  {
+    operandTwo=Number(currentInput);
+    operandOne=operate(operator, operandOne, operandTwo)
+    checkResultSize(operandOne);
+  }
+  else{
+    operandOne=operate(operator, operandOne, operandTwo)
+    checkResultSize(operandOne);
+  }
+  
+  
+  previousBtnClick="=";
+}
+
+function checkResultSize(result){
+  if(result>9999999999999){
+    calcDisplay.innerHTML="9999999999999"
+    currentInput=calcDisplay.innerHTML;
+  }
+  else{
+    calcDisplay.innerHTML=result;
+    currentInput=result;
+  }
+}
+
+
+function click_AC(){
+  previousBtnClick=undefined;
+  operandOne=undefined;
+  operandTwo=undefined;
+  currentInput=`0`;
+  operator="";
+  gotNum=false;
+  calcDisplay.innerHTML=`0`;
+  zeroManual=false;
+}
+
+function click_DEL(){
+  let str=currentInput.toString();
+  currentInput=str.substring(0, str.length-1);
+  if(currentInput.length==0)
+  {
+    currentInput=`0`;
+  }
+  if(operandOne!=undefined)
+  {
+    operandOne=Number(currentInput);
+  }
+  console.log(currentInput);
+  calcDisplay.innerHTML=currentInput;
+
+  previousBtnClick="DEL";
+}
+
+function clickFloat(){
+  if(currentInput.includes(".")){
+    currentInput=currentInput
+    calcDisplay.innerHTML=currentInput;
+  }
+
+  else if(currentInput.length!=maxNumLength){
+    currentInput+=".0";
+    calcDisplay.innerHTML=currentInput;
+  }
+  console.log("current input "+currentInput);
+  console.log(currentInput[currentInput.length-2], currentInput[currentInput.length-1]);
+}
+  
 function operate(op, num1, num2){
   let result=0;
   switch(op){
@@ -26,15 +204,15 @@ function operate(op, num1, num2){
 
 function addNumbers(a,b){
   return a+b;
-};
+}
 
 function subtractNumbers(a, b){
   return a-b;
-};
+}
 
 function multiplyNumbers(a,b){
   return a*b;
-};
+}
 
 function divideNumbers(a,b){
   if (b==0)
@@ -44,73 +222,49 @@ function divideNumbers(a,b){
   return a/b;
 }
 
-
-
-console.log(operate("/", 1, 2));
-
-let calcBtn=document.getElementsByClassName("calculatorBtn");
-let txt=[];
-
-for (i=0; i<calcBtn.length; i++)
-{
-  calcBtn[i].addEventListener('click', alertClick);
-  txt[i]=calcBtn[i].innerHTML;
+//https://www.ascii-code.com/
+document.addEventListener("keydown", logKey);
+function logKey(e){
+  console.log(e.key);
+  let button=calcButtonsValue.indexOf(e.key);
+  
+  if(e.key.charCodeAt(0)<=58 && e.key.charCodeAt(0)>=47){
+    clickNumber(e.key);
+    calcButtons[button].classList.add(`pressed`);
+  }
+  else if(e.key=="+"|| e.key=="-"|| e.key=="/"|| e.key=="*"){
+    clickOperator(e.key);
+    calcButtons[button].classList.add(`pressed`);
+  }
+  else if(e.key=="="|| e.key=="Enter"){
+    clickEquals(e.key);
+    calcButtons[calcButtonsValue.indexOf("=")].classList.add(`pressed`);
+  }
+  else if(e.key=="Backspace"|| e.key=="Delete"){
+    click_DEL(e.key);
+    calcButtons[calcButtonsValue.indexOf(`DEL`)].classList.add(`pressed`);
+  }
+  else if(e.key=="."){
+    clickFloat(e.key);
+    calcButtons[button].classList.add(`pressed`);
+  }
 }
 
-let newNum=true;
-let count=0;
-let a=0;
-let b=0;
-let opr="";
-function alertClick()
-{
-  //alert(event.target.innerHTML)
-  
-  //alert("mouse clicked");
-  if (newNum==true && Number(event.target.innerHTML))
-  {
-    calcDisplay.innerHTML=event.target.innerHTML;
-    newNum=false;
+document.addEventListener("keyup", logKeyUp);
+function logKeyUp(e){
+  let button=calcButtonsValue.indexOf(e.key);
+
+  if (e.key==calcButtonsValue[button]){
+
+    calcButtons[button].classList.remove(`pressed`);
   }
 
-  else if (event.target.innerHTML=="+" ||
-      event.target.innerHTML=="-" ||
-      event.target.innerHTML=="*" ||
-      event.target.innerHTML=="/"){
-    
-    if(count==0)
-    {
-    a=Number(calcDisplay.innerHTML);
-    opr=event.target.innerHTML;
-    console.log(typeof opr);
-    //alert(a);
-    }
-    
-    if(count>0)
-    {
-      b=Number(calcDisplay.innerHTML);
-      //console.log(a, b, opr);
-      a=operate(opr, a, b);
-      calcDisplay.innerHTML=a;
-      opr=event.target.innerHTML;
-    }
-    count++;
-    newNum=true;
-    //alert(a);
-    //operate(opr, a, b);
+  if (e.key=="Enter"){
+    calcButtons[calcButtonsValue.indexOf("=")].classList.remove(`pressed`)
   }
-
-  else if (Number(event.target.innerHTML))
-  {
-    calcDisplay.innerHTML+=event.target.innerHTML;
+  if(e.key=="Backspace"|| e.key=="Delete"){
+    click_DEL(e.key);
+    calcButtons[calcButtonsValue.indexOf(`DEL`)].classList.remove(`pressed`);
   }
-
-  
-console.log(newNum)
 }
 
-
-
-/*
-make event listener on click
-*/

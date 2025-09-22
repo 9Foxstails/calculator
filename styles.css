@@ -19,7 +19,38 @@ body{
   justify-content: space-between;
 
   background-color: rgb(137, 179, 243);
+  height: 60px;
 }
+
+.headerLeft{
+  flex: 1;
+}
+
+.centerBox{
+  flex: 1;
+  align-self: center;
+  text-align: center;
+  font-size: 40px;
+  font-weight: bold;
+}
+
+.headerRight{
+  flex: 1;
+  display: flex;
+  justify-content: end;
+  height: 100%;
+}
+
+#muteButton{
+  fill: lightgreen;
+}
+
+.muted{
+  border: inset rgb(162, 229, 231);
+}
+
+
+
 
 /*Main Styles*/
 .mainBox{
@@ -29,13 +60,21 @@ body{
   align-items: center;  
 }
 
+
+
+
+
+
+
+
+
 .calculatorBody{
   display: flex;
   justify-content: space-around;
   align-items:center;
   flex-direction: column;
 
-  border: 2px solid black;
+  border: 4px outset black;
   border-radius: 10px;
   height: 400px;
   width: 300px;
@@ -53,26 +92,59 @@ body{
 
 #calculatorDisplay{
   display: flex;
-  flex: 2;
-  border: 1px solid black;
+  flex: 3;
+  border: 4px inset gray;
   border-radius: 5px;
   background-color: white;
   height: 100%;
-
+  text-indent: 4px;
   align-items: center;
+  padding-top: 0px;
+
+  font-family: calculatorDisplay;
+  font-size: 30px;
 }
 
 .calculatorBtn{
-  border: 1px solid black;
+  font-weight: bold;
+  border: outset grey;
   flex: 1;
   height: 40px;
+  min-width: 60px;
   border-radius: 5px;
-  transition: 0.6s;
+  transition: 0.2s;
+}
+
+.calculatorBtnAC{
+  background-color: rgba(241, 118, 118, 0.925);
+}
+
+.calculatorBtnDEL{
+  background-color: rgba(252, 228, 122, 0.699);
+}
+
+.calculatorBtnOperator{
+  background-color: rgba(199, 197, 197, 0.733);
 }
 
 .calculatorBtn:hover{
   cursor: pointer;
   box-shadow: 3px -2px 1px rgb(0, 0, 0, 0.6);
+}
+
+.calculatorBtn:active{
+  background-color: rgb(230, 227, 109);
+  border: inset grey;
+}
+
+.calculatorBtnAC:active{
+  background-color: rgb(223, 37, 37);
+  border: inset grey;
+}
+
+.pressed{
+  background-color: rgb(230, 227, 109);
+  border: inset grey;
 }
 
 /*Footer Styles*/
@@ -82,4 +154,11 @@ body{
   justify-content: space-around;
 
   background-color: rgb(137, 179, 243);
+}
+
+
+/*custom*/
+@font-face {
+  font-family: calculatorDisplay; /* set name */
+  src: url(fonts/digital-7.ttf);
 }

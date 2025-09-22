@@ -9,39 +9,50 @@
 </head>
 <body>
   <header class="headerBox">
-    <div>header 1</div>
-    <div>Calculator</div>
-    <div>header 3</div>
+    <div class="headerLeft">
+      header 1
+    </div>
+    <div class="centerBox">Basic Calculator</div>
+    <div class="headerRight">
+     <!-- <img class="muteButton" onclick="muteSound()" src="imgs/muteButton.svg " alt="mute button"> -->
+     <svg id="muteButton" onclick="muteSound()" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="m616-320-56-56 104-104-104-104 56-56 104 104 104-104 56 56-104 104 104 104-56 56-104-104-104 104Zm-496-40v-240h160l200-200v640L280-360H120Zm280-246-86 86H200v80h114l86 86v-252ZM300-480Z"/></svg>
+    </div>
   </header>
   <main class="mainBox">
+    <audio>
+      <source src="audio/keyboard-click-327728.mp3">
+    </audio>
     <div class="calculatorBody">
       <div class="calculatorRow">
         <div id="calculatorDisplay">0</div>
-        <button class="calculatorBtn">clear button</button>
+        <div style="display: flex; flex-direction: column; gap: 2px; width: 60px; ">
+          <button onclick="click_AC()" class="calculatorBtnAC calculatorBtn">AC</button>
+          <button onclick="click_DEL()" class="calculatorBtn calculatorBtnDEL">DEL</button>
+        </div>
       </div>
       <div class="calculatorRow">
-        <button class="calculatorBtn">7</button>
-        <button class="calculatorBtn">8</button>
-        <button class="calculatorBtn">9</button>
-        <button class="calculatorBtn">/</button>
+        <button onclick="clickNumber(`7`)" class="calculatorBtn">7</button>
+        <button onclick="clickNumber(`8`)" class="calculatorBtn">8</button>
+        <button onclick="clickNumber(`9`)" class="calculatorBtn">9</button>
+        <button onclick="clickOperator(`/`)" class="calculatorBtn calculatorBtnOperator">/</button>
       </div>
       <div class="calculatorRow">
-        <button class="calculatorBtn">4</button>
-        <button class="calculatorBtn">5</button>
-        <button class="calculatorBtn">6</button>
-        <button class="calculatorBtn">*</button>
+        <button onclick="clickNumber(`4`)" class="calculatorBtn">4</button>
+        <button onclick="clickNumber(`5`)" class="calculatorBtn">5</button>
+        <button onclick="clickNumber(`6`)" class="calculatorBtn">6</button>
+        <button onclick="clickOperator(`*`)" class="calculatorBtn calculatorBtnOperator">*</button>
       </div>
       <div class="calculatorRow">
-        <button class="calculatorBtn">1</button>
-        <button class="calculatorBtn">2</button>
-        <button class="calculatorBtn">3</button>
-        <button class="calculatorBtn">-</button>
+        <button id="one" onclick="clickNumber(`1`)" class="calculatorBtn">1</button>
+        <button onclick="clickNumber(`2`)" class="calculatorBtn">2</button>
+        <button onclick="clickNumber(`3`)" class="calculatorBtn">3</button>
+        <button onclick="clickOperator(`-`)" class="calculatorBtn calculatorBtnOperator">-</button>
       </div>
       <div class="calculatorRow">
-        <button class="calculatorBtn">0</button>
-        <button class="calculatorBtn">.</button>
-        <button class="calculatorBtn">=</button>
-        <button class="calculatorBtn">&plus;</button>
+        <button onclick="clickNumber(`0`)" class="calculatorBtn">0</button>
+        <button onclick="clickFloat(`.`)" class="calculatorBtn calculatorBtnOperator">.</button>
+        <button onclick="clickEquals(`=`)" class="calculatorBtn calculatorBtnOperator">=</button>
+        <button onclick="clickOperator(`+`)" class="calculatorBtn calculatorBtnOperator">+</button>
       </div>
     </div>
   </main>
