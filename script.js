@@ -114,7 +114,7 @@ function clickOperator(oprStr){
   else if(operator!=previousBtnClick){
     operandTwo=Number(currentInput);
     operandOne=operate(operator, operandOne, operandTwo);
-    calcDisplay.innerHTML=operandOne;
+    checkResultSize(operandOne);
     currentInput=`0`;
     gotNum=false;
   }
