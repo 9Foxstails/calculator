@@ -4,20 +4,18 @@ let calcButtons=document.getElementsByClassName(`calculatorBtn`);
 let muteButton=document.getElementById(`muteButton`);
 let calcButtonsValue=[];
 let clickSound = new Audio(`./audio/keyboard-click-327728.mp3`);
-clickSound.volume=0.5;
+clickSound.volume=0.3;
 
 function muteSound(){
   if(clickSound.muted){
     clickSound.muted=false;
     muteButton.classList.remove(`muted`);
     muteButton.style.fill="lightgreen";
-    console.log(muteButton);
   }
   else{
     clickSound.muted=true;
     muteButton.classList.add(`muted`);
     muteButton.style.fill="lightsalmon";
-    console.log(muteButton);
   } 
 }
 
@@ -67,7 +65,6 @@ function clickNumber(num){
     calcDisplay.innerHTML=currentInput;
   }
 
-  console.log("current input "+currentInput[currentInput.length-1]);
   gotNum=true;
   previousBtnClick=num;
 }
@@ -97,7 +94,6 @@ function clickOperator(oprStr){
 
 function clickEquals(){
   
-  console.log(operandOne, operandTwo)
   if(operandOne==undefined && operandTwo==undefined){
     calcDisplay.innerHTML=currentInput;
   }
@@ -127,8 +123,18 @@ function clickEquals(){
 }
 
 function checkResultSize(result){
-  if(result>9999999999999){
-    calcDisplay.innerHTML="9999999999999"
+  let resultStr=result.toString();
+
+  if(resultStr.length>maxNumLength){
+    if(result>9999999999999){
+      calcDisplay.innerHTML="9999999999999";
+    }
+    else if(result<0.00000000001){
+      calcDisplay.innerHTML="0.00000000000";
+    }
+    else{
+      calcDisplay.innerHTML=resultStr.slice(0, maxNumLength);
+    }
     currentInput=calcDisplay.innerHTML;
   }
   else{
@@ -248,6 +254,16 @@ function logKey(e){
     clickFloat(e.key);
     calcButtons[button].classList.add(`pressed`);
   }
+  else if(e.key=="m"){
+    muteSound();
+  }
+  else if(e.key=="Escape"){
+    reload();
+  }
+}
+
+function reload(){
+  setTimeout(() => window.location.reload()); //dont know why
 }
 
 document.addEventListener("keyup", logKeyUp);
