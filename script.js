@@ -12,6 +12,13 @@ let calcButtonsValue=[];
 let clickSound = new Audio(`./audio/keyboard-click-327728.mp3`);
 clickSound.volume=0.3;
 
+function playSound(){
+  clickSound.pause();
+  clickSound.currentTime=0;
+  clickSound.play();
+
+}
+
 
 // helpButton.addEventListener('mouseenter', (e)=>{
 //   helpButtonTooltip.style.visibility = "visible";
@@ -67,9 +74,7 @@ let zeroManual=false;
 
 function clickNumber(num){
   
-  clickSound.pause();
-  clickSound.currentTime=0;
-  clickSound.play();
+  playSound();
 
   if(currentInput.length>=maxNumLength){
     currentInput=currentInput;
@@ -101,6 +106,9 @@ function clickNumber(num){
 }
 
 function clickOperator(oprStr){
+
+  playSound();
+
   if(operandOne==undefined){
     operandOne=Number(calcDisplay.innerHTML);
     currentInput=`0`;
@@ -125,6 +133,8 @@ function clickOperator(oprStr){
 
 function clickEquals(){
   
+  playSound();
+
   if(operandOne==undefined && operandTwo==undefined){
     calcDisplay.innerHTML=currentInput;
   }
@@ -175,6 +185,7 @@ function checkResultSize(result){
 }
 
 function click_AC(){
+  playSound();
   previousBtnClick=undefined;
   operandOne=undefined;
   operandTwo=undefined;
@@ -186,6 +197,7 @@ function click_AC(){
 }
 
 function click_DEL(){
+  playSound();
   let str=currentInput.toString();
   currentInput=str.substring(0, str.length-1);
   if(currentInput.length==0)
@@ -203,6 +215,7 @@ function click_DEL(){
 }
 
 function clickFloat(){
+  playSound();
   if(currentInput.includes(".")){
     currentInput=currentInput
     calcDisplay.innerHTML=currentInput;
