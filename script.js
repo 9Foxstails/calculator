@@ -277,6 +277,10 @@ function logKey(e){
   console.log(e.key);
   let button=calcButtonsValue.indexOf(e.key);
 
+  if(e.key===' '){
+    e.preventDefault();
+  }
+
   if(e.key==='Enter'){
     e.preventDefault();
     clickEquals();
