@@ -3,6 +3,7 @@ let calcDisplay=document.getElementById('calculatorDisplay');
 let calcButtons=document.getElementsByClassName(`calculatorBtn`);
 let muteButton=document.getElementById(`muteButton`);
 let helpButton=document.querySelector(`.helpButton`);
+let helpTab=document.querySelector(`.helpTab`);
 let helpButtonTooltip=document.querySelector(`.headerLeft`);
 
 
@@ -27,10 +28,12 @@ function openHelp(){
   if(helpButton.classList.contains(`helpOpen`)){
     helpButton.classList.remove(`helpOpen`);
     helpButtonTooltip.classList.remove(`noHover`);
+    helpTab.classList.remove(`helpTabOpen`);
   }
   else{
     helpButton.classList.add(`helpOpen`);
     helpButtonTooltip.classList.add(`noHover`);
+    helpTab.classList.add(`helpTabOpen`);
   }
 }
 
@@ -281,11 +284,14 @@ function logKey(e){
     clickFloat(e.key);
     calcButtons[button].classList.add(`pressed`);
   }
-  else if(e.key=="m"){
+  else if(e.key=="m" || e.key=='M'){
     muteSound();
   }
   else if(e.key=="Escape"){
     reload();
+  }
+  else if(e.key=="h" || e.key=='H'){
+    openHelp();
   }
 }
 
