@@ -276,19 +276,25 @@ document.addEventListener("keydown", logKey);
 function logKey(e){
   console.log(e.key);
   let button=calcButtonsValue.indexOf(e.key);
+
+  if(e.key==='Enter'){
+    e.preventDefault();
+    clickEquals();
+  }
   
-  if(e.key.charCodeAt(0)<=58 && e.key.charCodeAt(0)>=47){
+  else if(e.key.charCodeAt(0)<58 && e.key.charCodeAt(0)>47){
     clickNumber(e.key);
     calcButtons[button].classList.add(`pressed`);
   }
-  else if(e.key=="+"|| e.key=="-"|| e.key=="/"|| e.key=="*"){
+  else if(e.key=="+"|| e.key=="-"|| e.key==="/"|| e.key=="*"){
+    console.log(e.key);
     clickOperator(e.key);
     calcButtons[button].classList.add(`pressed`);
   }
-  else if(e.key=="="|| e.key=="Enter"){
-    clickEquals(e.key);
-    calcButtons[calcButtonsValue.indexOf("=")].classList.add(`pressed`);
-  }
+  // else if(e.key=="="|| e.key=="Enter"){
+  //   clickEquals(e.key);
+  //   calcButtons[calcButtonsValue.indexOf("=")].classList.add(`pressed`);
+  // }
   else if(e.key=="Backspace"|| e.key=="Delete"){
     click_DEL(e.key);
     calcButtons[calcButtonsValue.indexOf(`DEL`)].classList.add(`pressed`);
@@ -321,7 +327,7 @@ function logKeyUp(e){
     calcButtons[button].classList.remove(`pressed`);
   }
 
-  if (e.key=="Enter"){
+  if (e.key=="Enter"|| e.key=="="){
     calcButtons[calcButtonsValue.indexOf("=")].classList.remove(`pressed`)
   }
   if(e.key=="Backspace"|| e.key=="Delete"){
@@ -329,4 +335,3 @@ function logKeyUp(e){
     calcButtons[calcButtonsValue.indexOf(`DEL`)].classList.remove(`pressed`);
   }
 }
-
