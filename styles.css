@@ -23,7 +23,46 @@ body{
 }
 
 .headerLeft{
-  flex: 1;
+  flex: 0;
+  display: flex;
+  justify-content: start;
+  height: 100%;
+  position: relative;
+}
+
+.helpButton{
+  fill: white;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  position: relative;
+}
+
+.helpOpen{
+  border: inset rgb(162, 229, 231);
+}
+
+.helpButtonTooltip{
+  visibility: hidden;
+  border: 1px solid black;
+  border-radius: 4px;
+  background-color: wheat;
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: 100%;
+  transform: translate(-50%);
+  opacity: 0;
+  transition: 200ms;
+  white-space: nowrap;
+}
+
+.noHover{
+  opacity: 1;
+}
+
+.headerLeft:not(.noHover):hover .helpButtonTooltip{
+  visibility: visible;
+  opacity: 1;
 }
 
 .centerBox{
@@ -36,7 +75,7 @@ body{
 }
 
 .headerRight{
-  flex: 1;
+  flex: 0;
   display: flex;
   justify-content: end;
   height: 100%;
@@ -44,10 +83,12 @@ body{
 
 #muteButton{
   fill: lightgreen;
+  transition-duration: 60ms;
 }
 
 .muted{
   border: inset rgb(162, 229, 231);
+  transition-duration: 60ms;
 }
 
 

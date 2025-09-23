@@ -2,9 +2,37 @@
 let calcDisplay=document.getElementById('calculatorDisplay');
 let calcButtons=document.getElementsByClassName(`calculatorBtn`);
 let muteButton=document.getElementById(`muteButton`);
+let helpButton=document.querySelector(`.helpButton`);
+let helpButtonTooltip=document.querySelector(`.headerLeft`);
+
+
+
 let calcButtonsValue=[];
 let clickSound = new Audio(`./audio/keyboard-click-327728.mp3`);
 clickSound.volume=0.3;
+
+
+// helpButton.addEventListener('mouseenter', (e)=>{
+//   helpButtonTooltip.style.visibility = "visible";
+//   console.log(helpButtonTooltip.style);
+//   });
+// helpButton.addEventListener('mouseleave', ()=>{
+//   helpButtonTooltip.style.visibility = "hidden";
+//   console.log("out");
+// });
+
+
+function openHelp(){
+  console.log("y")
+  if(helpButton.classList.contains(`helpOpen`)){
+    helpButton.classList.remove(`helpOpen`);
+    helpButtonTooltip.classList.remove(`noHover`);
+  }
+  else{
+    helpButton.classList.add(`helpOpen`);
+    helpButtonTooltip.classList.add(`noHover`);
+  }
+}
 
 function muteSound(){
   if(clickSound.muted){
@@ -142,7 +170,6 @@ function checkResultSize(result){
     currentInput=result;
   }
 }
-
 
 function click_AC(){
   previousBtnClick=undefined;
